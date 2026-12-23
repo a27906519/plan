@@ -1,4 +1,4 @@
-const C='plan-v2',F=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
+const C='plan-v3',F=['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('plan-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // 先用手機裡的版本，有網路時在背景更新，下次打開就是新版
