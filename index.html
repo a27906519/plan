@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>帳戶規劃</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' 'self';style-src 'unsafe-inline';img-src 'self' data:;manifest-src 'self';worker-src 'self';connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#00463c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="帳戶規劃">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a17);--ink:light-dark(#10231f,#e9f2ee);--mute:light-dark(#50625d,#a3b8b1);--line:light-dark(#d5ddda,#29403a);--field:light-dark(#fff,#122722);--deep:light-dark(#00463c,#00352d);--bad:light-dark(#b3261e,#ff9d8d);--btn:light-dark(#00463c,#e6f5c8);--btnink:light-dark(#fff,#00352d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;padding-bottom:100px}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.2;margin-bottom:12px}h1,h2,.big,.fig{font-family:"Inter Tight",Inter,"PingFang TC","Noto Sans TC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.in{max-width:760px;margin:auto;padding:0 18px}[hidden]{display:none!important}
+button{font-family:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}.go{background:var(--btn);color:var(--btnink);border-color:transparent}
+input,select{font-family:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}label{display:block;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:14px;color:var(--mute)}.bad{color:var(--bad)}.sec{padding:26px 0;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><section id="p-home"><style>.top{background:var(--deep);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 0 24px}#p-acc,#p-rec,#p-goal{padding-top:env(safe-area-inset-top,0px)}.top h1{font-size:18px}.top .note{color:#c3d8d1}.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.big{font-size:clamp(44px,14vw,76px);line-height:1;color:#e6f5c8;margin:12px 0 18px}
+#bar{display:flex;gap:2px;height:44px;border-radius:6px;overflow:hidden}#mix div{display:grid;grid-template-columns:14px minmax(0,1fr) auto 62px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff26;font-variant-numeric:tabular-nums}#mix i{width:14px;height:14px;border-radius:3px}#mix b{text-align:right}#mix{margin:10px 0}</style>
+<div class="top"><div class="in"><div class="hd"><h1>總資產</h1></div>
+<div class="big" id="tot"></div><div id="bar"></div><div id="mix"></div><p id="split"></p></div></div>
+<div class="in"><style>.fig{font-size:40px;line-height:1.1;margin-bottom:6px}</style>
+<section class="sec"><h2>現在可以動用</h2><div class="fig" id="spare"></div><p id="spareWhy"></p><p id="em" style="margin-top:8px"></p></section>
+</div></section><section id="p-acc" hidden><div class="in"><style>.ac{border-top:1px solid var(--line);padding:14px 0}.ac .hd{align-items:center;margin-bottom:8px}.ac h3{font-size:18px}.ac p{margin-top:8px}</style>
+<section class="sec"><h2>各帳戶</h2><div id="acs"></div><div class="row"><button id="add" class="go">新增帳戶</button></div><label id="rl" style="margin-top:16px;max-width:200px">1U 換多少台幣<input id="rate" inputmode="decimal"></label></section>
+<section class="sec"><h2>每個月會多出多少</h2><div class="fig" id="left"></div><p id="leftWhy"></p>
+<div class="two" style="margin-top:14px"><label>每月實領（元）<input id="inc" inputmode="decimal"></label><label>每月生活費（元）<input id="liv" inputmode="decimal"></label></div></section>
+<section class="sec"><h2>備份與安全</h2><p id="bkd"></p><div class="row"><button class="go bkf">備份到檔案</button><button id="rf">從檔案還原</button><button id="bk">貼上文字還原</button></div><div class="row"><button id="lk">立即上鎖</button><button id="cp">更改密碼</button></div><input id="fi" type="file" hidden><p class="note" style="margin-top:14px">資料加密後只存在這支手機。刪掉主畫面圖示，資料會一起消失。版本 1</p></section></div></section><section id="p-rec" hidden><div class="in"><style>.sel{align-items:end}#cmp .fig{margin-top:18px}.cr{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0;font-variant-numeric:tabular-nums}.cr small{display:block;font-size:14px;color:var(--mute)}.cr b{white-space:nowrap}#ch{display:block;width:100%;height:190px}#ch text{font:13px Inter,sans-serif;fill:var(--mute)}</style>
+<section class="sec"><h2>記錄這一期</h2><p id="rl2"></p><div class="row"><button id="rec" class="go">記錄現在的金額</button><button class="bkf">備份到檔案</button></div></section>
+<section class="sec" id="chs"><h2>總資產走勢</h2><svg id="ch" role="img" aria-label="總資產走勢"></svg></section>
+<section class="sec" id="cps"><h2>兩期比較</h2><div class="two sel"><label>從<select id="cA"></select></label><label>到<select id="cB"></select></label></div><div id="cmp"></div></section>
+<section class="sec" id="rcs"><h2>所有紀錄</h2><div id="recs"></div></section></div></section><section id="p-goal" hidden><div class="in"><style>.pg{height:22px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 6px}.pg i{display:block;height:100%;background:#2f8f7c}.gl{border-top:1px solid var(--line);padding:14px 0}.gl .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end}</style>
+<section class="sec"><h2>目標進度</h2><div id="gls"></div><div class="row"><button id="gAdd">新增目標</button></div></section>
+<section class="sec"><h2>目標比例</h2><p class="note">只算投資帳戶，合計要 100%。</p><div id="tgs" class="two" style="margin-top:12px"></div><div id="tgo" style="margin-top:14px"></div></section><style>.sc{margin-top:16px}.sc .hd b{font-size:20px;font-variant-numeric:tabular-nums}.sc>div:nth-child(2){height:22px;display:flex;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0}.sc i{background:#2f8f7c}.sc u{background:#ff6f59}</style>
+<section class="sec"><h2>照這樣存下去</h2><div class="two"><label>幾年後<input id="yrs" inputmode="decimal"></label><label>投資年化報酬（%）<input id="ret" inputmode="decimal"></label></div>
+<div id="fut"></div><p class="note" style="margin-top:14px">綠色是本金和現金，橘色是投資成長。每月結餘當作現金存著，不算利息、通膨和稅。</p></section>
+</div></section></main>
+<style>nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}nav button{border:0;border-radius:0;min-height:58px;padding:8px 4px;color:var(--mute)}nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 4px #ff6f59}textarea{width:100%;height:120px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);padding:10px;margin-top:10px}</style>
+<nav><button data-p="home">總覽</button><button data-p="acc">帳戶</button><button data-p="rec">紀錄</button><button data-p="goal">目標</button></nav>
+<dialog id="bd"><h2>貼上文字還原</h2><p class="note">把試用版複製的備份文字貼在這裡，會取代目前的資料。</p><textarea id="bt" aria-label="備份文字"></textarea><p class="note bad" id="bm" role="status"></p><div class="row"><button id="br" class="go">還原</button><button id="bx">取消</button></div></dialog>
+<dialog id="pd"><form id="pf" novalidate><h2 id="pT"></h2><p class="note" id="pN"></p><label id="p0l">目前密碼<input id="p0" type="password" autocomplete="current-password"></label><label id="p1l" style="margin-top:12px">新密碼<input id="p1" type="password" autocomplete="new-password"></label><label id="p2l" style="margin-top:12px">再輸入一次<input id="p2" type="password" autocomplete="new-password"></label><p class="note bad" id="pE" role="alert"></p><div class="row"><button class="go" id="pB">確定</button><button type="button" id="pX">取消</button></div></form></dialog>
+<style>#lock{position:fixed;inset:0;z-index:9;background:var(--deep);color:#fff;overflow:auto;padding:calc(48px + env(safe-area-inset-top,0px)) 24px 40px}#lock>div{max-width:400px;margin:auto}#lock h1{font-size:38px;line-height:1.1;margin-bottom:10px}#lock label{color:#c3d8d1;margin-top:14px}#lock .go{background:#e6f5c8;color:#00352d}#lock .bad{color:#ffb4a6;margin-top:10px}#lk2{margin-top:36px}#lk2 button{border:0;padding-left:0;text-decoration:underline;color:#c3d8d1}</style>
+<div id="lock"><div><h1>帳戶規劃</h1><p id="lN"></p><p class="bad" id="lW" hidden>現在是在瀏覽器裡打開。請先按「分享」→「加入主畫面」，再從主畫面圖示打開設定密碼，資料才會存在同一個地方。</p><form id="lf" novalidate><label>密碼<input id="l1" type="password"></label><label id="l2l">再輸入一次<input id="l2" type="password" autocomplete="new-password"></label><p class="bad" id="lE" role="alert"></p><div class="row"><button class="go" id="lB"></button></div></form><div id="lk2"><button id="fg">忘記密碼</button><div id="fgb" hidden><p>密碼沒辦法救回。只能刪掉這支手機上的資料重新開始，再用備份檔還原，但備份檔也需要當時的密碼。</p><p style="margin-top:10px">真的要刪，請輸入「刪除」：</p><label><input id="fgi" aria-label="輸入刪除"></label><button id="fgo">永久刪除資料</button></div></div></div></div>
+<style>dialog{width:min(440px,calc(100vw - 32px));border:0;border-radius:12px;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+#toast{position:fixed;left:16px;right:16px;bottom:76px;max-width:440px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3}#toast button{border:0;text-decoration:underline}</style>
+<dialog id="dlg"><form id="f" novalidate><h2 id="dT"></h2><div class="two"><label>名稱<input id="fN" maxlength="14"></label><label>種類<select id="fK"><option value="c">現金</option><option value="i">投資</option><option value="f">合約（獨立計算）</option></select></label><label>幣別<select id="fU"><option value="T">台幣</option><option value="U">U</option></select></label><label>每月存入（元）<input id="fM" inputmode="decimal"></label></div><p class="note bad" id="err" role="alert"></p><div class="row"><button class="go">儲存</button><button type="button" id="fX">取消</button><button type="button" id="fDel">刪除</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button id="undo">復原</button></div>
+<script>{
+const $=i=>document.getElementById(i),K='plan-v1',C=['#e6f5c8','#8fd3b6','#4fa892','#ff6f59','#ffc2b3','#f4d27a','#9cc4e8','#c9d3d0'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>(x<0?'−':'')+Math.round(Math.abs(x)).toLocaleString('en-US'),pc=x=>(x*100).toFixed(1)+'%';
+const num=v=>{const x=parseFloat(String(v).replace(/,/g,''));return x>0&&isFinite(x)?x:0};
+// 帳戶：k 種類 c現金 i投資；v 餘額/現值；b 保留/已投入；m 每月存入（台幣）
+const iso=(d=new Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const G=()=>[],uid=()=>Math.random().toString(36).slice(2,9);
+const base0=()=>({rate:32,inc:0,liv:0,yrs:10,ret:6,a:[['緊急預備金','c'],['活存','c'],['投資','i']].map(([n,k])=>({n,k,u:'T',v:0,b:0,m:0}))});
+const fix=x=>{x.rec??=[];x.g??=G();x.tg=Object.fromEntries(Object.entries(x.tg||{}).map(([k,v])=>[k,+v>0&&isFinite(v)?+v:0]));delete x.s;x.rec=x.rec.filter(p=>!p.s);x.a.forEach(y=>y.id??=uid());return x};
+let S=fix(base0()),old,ed,tt,tab='home',cA='',cB='now';const now=()=>({d:iso(),now:1,a:S.a.map(x=>({id:x.id,n:x.n,k:x.k,V:x.v*R(x),B:x.b*R(x)}))}),add=(l,f)=>l.reduce((t,x)=>t+f(x),0),tot=p=>add(p.a,x=>x.V),gain=p=>add(p.a.filter(x=>x.k!='c'),x=>x.V-x.B),sg=x=>(x>=0?'+':'−')+n(Math.abs(x));const R=x=>x.u=='U'?S.rate:1;
+function draw(){const A=S.a.map((x,i)=>({...x,V:x.v*R(x),B:x.b*R(x),c:C[i%C.length]})),sum=(l,f)=>l.reduce((t,x)=>t+f(x),0),T=sum(A,x=>x.V),c=A.filter(x=>x.k=='c'),v=A.filter(x=>x.k=='i'),fs=A.filter(x=>x.k=='f'),fv=sum(fs,x=>x.V),cs=sum(c,x=>x.V),iv=sum(v,x=>x.V),ib=sum(v,x=>x.B);
+ $('tot').textContent=n(T);
+ $('bar').innerHTML=A.map(x=>`<i style="width:${T?x.V/T*100:0}%;background:${x.c}"></i>`).join('');
+ $('mix').innerHTML=A.map(x=>`<div><i style="background:${x.c}"></i><span>${esc(x.n)}</span><span>${n(x.V)}</span><b>${T?pc(x.V/T):'—'}</b></div>`).join('');
+ $('split').textContent=T?`現金 ${pc(cs/T)}，投資 ${pc(iv/T)}${fs.length?`，合約 ${pc(fv/T)}`:''}。`+(ib?`投資共投入 ${n(ib)}，目前${iv<ib?'虧':'賺'} ${n(Math.abs(iv-ib))}（${pc(Math.abs(iv/ib-1))}）。`:''):'在下面輸入各帳戶的金額。';
+ const sp=sum(c,x=>Math.max(0,x.V-x.B)),sh=c.filter(x=>x.V<x.B);
+ $('spare').textContent=n(sp)+' 元';$('spareWhy').innerHTML='現金扣掉每個帳戶要保留的錢之後，多出來的部分。'+sh.map(x=>`<br><span class="bad">${esc(x.n)}還差 ${n(x.B-x.V)} 元才到保留金額。</span>`).join('');
+ const em=c.filter(x=>/緊急|預備/.test(x.n)),ev=sum(em.length?em:c,x=>x.V);$('em').textContent=S.liv?`${em.length?'緊急預備金':'全部現金'}可以撐 ${(ev/S.liv).toFixed(1)} 個月生活費。`:'輸入每月生活費，就會算出預備金能撐幾個月。';
+ A.forEach((x,i)=>{const e=$('o'+i);if(!e)return;const d=x.V-x.B,m=x.m?`，每月存 ${n(x.m)} 元`:'';e.className='note'+(d<0?' bad':'');
+  e.textContent=(x.k=='c'?(d<0?`不足 ${n(-d)} 元`:`多出 ${n(d)} 元`):x.B?`${d<0?'浮虧':'浮盈'} ${n(Math.abs(d))} 元（${pc(Math.abs(d/x.B))}），${x.k=='f'?'不併入投資損益':`占投資 ${iv?pc(x.V/iv):'—'}`}`:'還沒輸入已投入')+m});
+ const M=sum(A,x=>x.m),L=S.inc?S.inc-S.liv-M:0;$('left').textContent=S.inc?n(L)+' 元':'—';$('left').classList.toggle('bad',L<0);
+ $('leftWhy').textContent=!S.inc?'先輸入每月實領。':`實領 ${n(S.inc)}，減生活費 ${n(S.liv)}，減各帳戶每月存入 ${n(M)}。`+(L<0?'不夠付，要減少存入金額。':'');
+ const N=Math.round(S.yrs*12),im=sum(v,x=>x.m),cx=M-im+L,cf=cs+fv+cx*N,go=(P,y)=>{const r=(1+y)**(1/12)-1;let w=P;for(let i=0;i<N;i++)w=w*(1+r)+im;return w},base=iv+im*N;
+ const F=[[`年化 ${S.ret}%`,go(iv,S.ret/100)],['投資沒漲沒跌',base],[`先跌 30%，再年化 ${S.ret}%`,go(iv*.7,S.ret/100)]].map(([l,w])=>({l,w,t:w+cf})),mx=Math.max(...F.map(x=>x.t),1);
+ $('fut').innerHTML=F.map(x=>{const g=Math.max(0,x.w-base);return`<div class="sc"><div class="hd"><span>${x.l}</span><b>${n(x.t)}</b></div><div><i style="width:${Math.max(0,x.t-g)/mx*100}%"></i><u style="width:${g/mx*100}%"></u></div><p class="note">比現在多 ${n(x.t-T)}，其中自己存入 ${n((M+L)*N)}，投資${x.w<base?'虧':'賺'} ${n(Math.abs(x.w-base))}</p></div>`}).join('');
+ // 目標
+ const eta=(g,y)=>{const r=(1+y)**(1/12)-1;let w=iv,k=g.o=='i'?0:cs+fv;for(let i=0;i<=720;i++){if(w+k>=g.t)return i;w=w*(1+r)+im;if(g.o!='i')k+=cx}return -1},ym=i=>{const d=new Date;d.setDate(1);d.setMonth(d.getMonth()+i);return`${d.getFullYear()} 年 ${d.getMonth()+1} 月`};
+ S.g.forEach((g,i)=>{const e=$('go'+i);if(!e)return;const h=g.o=='i'?iv:T,a=eta(g,S.ret/100),z=eta(g,0);e.innerHTML=!g.t?'<p class="note">輸入目標金額。</p>':`<div class="pg"><i style="width:${Math.min(100,h/g.t*100)}%"></i></div><p>${h>=g.t?`已達成，目前 ${n(h)}。`:`完成 ${pc(h/g.t)}，還差 ${n(g.t-h)}。`}</p>`+(h>=g.t?'':`<p class="note">${a<0?'照目前每月存入，60 年內到不了。':`年化 ${S.ret}% 約 ${ym(a)}到`+(z<0?'。':`；沒漲沒跌約 ${ym(z)}到。`)}</p>`)});
+ // 比例
+ const ts=sum(v,x=>+S.tg[x.id]||0);if(!v.length)$('tgo').innerHTML='<p>還沒有投資帳戶。</p>';else if(Math.abs(ts-100)>.01)$('tgo').innerHTML=`<p>${ts?`目前合計 ${+ts.toFixed(1)}%，要剛好 100%。`:'填入你想要的比例，就會算出下個月的錢該怎麼分。'}</p>`;
+ else{const w=v.map(x=>Math.max(0,S.tg[x.id]/100*(iv+im)-x.V)),ws=w.reduce((a,b)=>a+b,0);$('tgo').innerHTML=v.map((x,i)=>`<div class="cr"><div>${esc(x.n)}<small>現在 ${iv?pc(x.V/iv):'—'}，目標 ${S.tg[x.id]||0}%</small></div><b>${im&&ws?n(w[i]/ws*im)+' 元':'—'}</b></div>`).join('')+`<p class="note">${im?`右邊是把每月 ${n(im)} 元投資預算這樣分，會最快靠近目標，不用賣出。`:'在「帳戶」設定每月存入，就會算出分配。'}</p>`}
+ $('bkd').textContent=S.bk?`上次備份：${S.bk}。`:'還沒有備份過。';
+ // 紀錄
+ const P=[...S.rec,now()],nr=S.rec.length,l=S.rec.at(-1),dd=l?Math.round((new Date(iso()+'T00:00')-new Date(l.d+'T00:00'))/864e5):0;
+ $('rl2').textContent=!nr?'還沒有紀錄。先到「帳戶」更新金額，再按下面。之後每期記一次，就能比較。':`上次記錄是 ${l.d}${dd?`（${dd} 天前）`:'（今天）'}。先到「帳戶」更新金額再記；同一天再記會覆蓋。`;
+ $('chs').hidden=$('cps').hidden=$('rcs').hidden=!nr;
+ if(nr){const o=P.map((p,i)=>`<option value="${p.now?'now':p.d}">${p.now?'現在':p.d}</option>`).join('');$('cA').innerHTML=$('cB').innerHTML=o;const has=x=>P.some(p=>(p.now?'now':p.d)==x);if(!has(cA)||!cA)cA=l.d;if(!has(cB))cB='now';$('cA').value=cA;$('cB').value=cB;
+ const f=x=>P.findIndex(p=>(p.now?'now':p.d)==x),ia=Math.min(f(cA),f(cB)),ib2=Math.max(f(cA),f(cB)),a=P[ia],b=P[ib2],Ta=tot(a),Tb=tot(b),dt=Tb-Ta,dg=gain(b)-gain(a),nm=p=>p.now?'現在':p.d;
+ if(ia==ib2)$('cmp').innerHTML='<p style="margin-top:14px">請選兩個不同的期數。</p>';else{const ids=[...new Set([...b.a,...a.a].map(x=>x.id))];
+ $('cmp').innerHTML=`<div class="fig">${sg(dt)} 元</div><p>${nm(a)} 的 ${n(Ta)}，到${nm(b)=='現在'?'':' '}${nm(b)} 的 ${n(Tb)}${Ta?`，${dt>=0?'增加':'減少'} ${pc(Math.abs(dt/Ta))}`:''}。</p><div style="margin-top:12px"><div class="cr"><div>自己存進去的</div><b>${sg(dt-dg)}</b></div><div class="cr"><div>投資漲跌</div><b>${sg(dg)}</b></div></div><h2 style="font-size:18px;margin:20px 0 8px">各帳戶變化</h2>`+ids.map(id=>{const x=a.a.find(y=>y.id==id),y=b.a.find(z=>z.id==id),p=x?.V||0,q=y?.V||0;return`<div class="cr"><div>${esc((y||x).n)}<small>${n(p)} → ${n(q)}，占比 ${Ta?pc(p/Ta):'—'} → ${Tb?pc(q/Tb):'—'}</small></div><b>${sg(q-p)}</b></div>`}).join('')}
+ $('recs').innerHTML=S.rec.map((p,i)=>`<div class="cr"><div>${p.d}<small>總資產 ${n(tot(p))}${i?`，比上一期 ${sg(tot(p)-tot(S.rec[i-1]))}`:''}</small></div><button data-r="${i}" aria-label="刪除 ${p.d} 紀錄">刪除</button></div>`).reverse().join('');chart(P)}
+ $('rl').hidden=!S.a.some(x=>x.u=='U')}
+function chart(P){const e=$('ch'),W=e.clientWidth,H=190;if(!W)return;if(P.at(-2).d==P.at(-1).d)P=[...P.slice(0,-2),P.at(-1)];const t=P.map(p=>+new Date(p.d+'T00:00')),y=P.map(tot),mn=Math.min(...y),mx=Math.max(...y),t0=t[0],t1=t.at(-1),X=v=>t1==t0?W/2:8+(v-t0)/(t1-t0)*(W-16),Y=v=>mx==mn?H/2:150-(v-mn)/(mx-mn)*116,m=P.length-1,tx=(i,a)=>`<text x="${a=='middle'?X(t[i]):a=='start'?0:W}" y="${Y(y[i])-12}" text-anchor="${a}" style="fill:var(--ink);font-weight:600">${n(y[i])}</text><text x="${a=='middle'?X(t[i]):a=='start'?0:W}" y="184" text-anchor="${a}">${i==m?'現在':P[i].d}</text>`;
+ e.innerHTML=`<polyline points="${P.map((p,i)=>X(t[i])+','+Y(y[i])).join(' ')}" fill="none" stroke="#2f8f7c" stroke-width="3"/>`+P.map((p,i)=>`<circle cx="${X(t[i])}" cy="${Y(y[i])}" r="${i==m?6:4}" fill="${i==m?'#ff6f59':'#2f8f7c'}"/>`).join('')+(m?tx(0,'start')+tx(m,'end'):tx(0,'middle'))}
+function list(){$('gls').innerHTML=S.g.map((g,i)=>`<div class="gl"><div class="two"><label>目標金額（元）<input id="gt${i}" data-g="${i}" inputmode="decimal" value="${g.t||''}"></label><label>算哪些錢<select id="gk${i}" data-g="${i}"><option value="i">投資現值</option><option value="T"${g.o=='T'?' selected':''}>總資產</option></select></label><button data-g="${i}" aria-label="刪除目標">刪除</button></div><div id="go${i}"></div></div>`).join('');
+ $('tgs').innerHTML=S.a.map((x,i)=>x.k=='i'?`<label>${esc(x.n)}（%）<input id="tg${i}" data-t="${esc(x.id)}" inputmode="decimal" value="${+S.tg[x.id]||''}"></label>`:'').join('');
+ $('acs').innerHTML=S.a.map((x,i)=>{const u=x.u=='U'?'U':'元',l=x.k=='c'?['餘額','至少保留']:['目前現值','已投入'];return`<div class="ac"><div class="hd"><h3>${esc(x.n)}</h3><button data-i="${i}" aria-label="設定${esc(x.n)}">設定</button></div><div class="two"><label>${l[0]}（${u}）<input id="v${i}" data-a="${i}" data-k="v" inputmode="decimal" value="${x.v||''}"></label><label>${l[1]}（${u}）<input id="b${i}" data-a="${i}" data-k="b" inputmode="decimal" value="${x.b||''}"></label></div><p id="o${i}"></p></div>`}).join('');
+ for(const k of['rate','inc','liv','yrs','ret'])$(k).value=S[k]||''}
+const te=new TextEncoder,b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),IT=600000;
+const big=a=>{let o='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(o)};
+let key=null,salt='',q=Promise.resolve(),bad=0;
+const mk=async(p,t,it=IT)=>crypto.subtle.deriveKey({name:'PBKDF2',salt:un(t),iterations:it,hash:'SHA-256'},await crypto.subtle.importKey('raw',te.encode(p.normalize('NFKC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const seal=async(t,k,sl)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return JSON.stringify({app:'plan',v:1,it:IT,salt:sl,iv:b64(iv),ct:big(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(t)))})};
+const unseal=async(e,k)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(e.iv)},k,un(e.ct))));
+const env=()=>{const t=localStorage.getItem(K);return t?JSON.parse(t):null};
+function store(){if(!key)return q;const t=JSON.stringify(S),k=key,sl=salt;return q=q.then(async()=>{try{localStorage.setItem(K,await seal(t,k,sl));bad=0}catch{if(!bad)say('存檔失敗，請先備份到檔案。');bad=1}})}
+const save=()=>{store();draw()};
+function say(m){$('tm').textContent=m;$('undo').hidden=true;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
+function mut(m,fn){old=JSON.stringify(S);fn();list();save();$('tm').textContent=m;$('undo').hidden=false;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
+$('acs').oninput=e=>{const d=e.target.dataset;if(d.a){S.a[d.a][d.k]=num(e.target.value);save()}};
+for(const k of['rate','inc','liv','yrs','ret'])$(k).oninput=e=>{let x=num(e.target.value);if(k=='yrs')x=Math.min(50,x);if(k=='ret')x=Math.min(50,x);S[k]=x;save()};
+function open(i){ed=i;const x=S.a[i]||{n:'',k:'c',u:'T',m:0};$('dT').textContent=S.a[i]?'設定帳戶':'新增帳戶';$('fN').value=x.n;$('fK').value=x.k;$('fU').value=x.u;$('fM').value=x.m||'';$('fDel').hidden=!S.a[i];$('err').textContent='';$('dlg').showModal()}
+$('acs').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};$('add').onclick=()=>open(-1);$('fX').onclick=()=>$('dlg').close();
+$('f').onsubmit=e=>{e.preventDefault();const o={n:$('fN').value.trim(),k:$('fK').value,u:$('fU').value,m:num($('fM').value)};if(!o.n)return $('err').textContent='請輸入帳戶名稱。';$('dlg').close();mut('已儲存',()=>ed<0?S.a.push({id:uid(),v:0,b:0,...o}):Object.assign(S.a[ed],o))};
+$('fDel').onclick=()=>{$('dlg').close();mut('已刪除',()=>S.a.splice(ed,1))};
+$('undo').onclick=()=>{S=JSON.parse(old);$('toast').hidden=true;list();save()};
+function go(t){tab=t;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.p==t;$('p-'+b.dataset.p).hidden=!on;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}scrollTo(0,0);draw()}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)};
+$('rec').onclick=()=>mut('已記錄',()=>{const p=now();delete p.now;S.rec=S.rec.filter(x=>x.d!=p.d);S.rec.push(p);S.rec.sort((a,b)=>a.d<b.d?-1:1);cA=(S.rec.at(-2)||p).d;cB=S.rec.length>1?p.d:'now'});
+$('recs').onclick=e=>{const b=e.target.closest('button');if(b)mut('已刪除紀錄',()=>S.rec.splice(+b.dataset.r,1))};
+$('cA').onchange=e=>{cA=e.target.value;draw()};$('cB').onchange=e=>{cB=e.target.value;draw()};
+$('gls').oninput=e=>{const g=S.g[e.target.dataset.g];if(!g)return;e.target.tagName=='SELECT'?g.o=e.target.value:g.t=num(e.target.value);save()};
+$('gls').onclick=e=>{const b=e.target.closest('button');if(b)mut('已刪除目標',()=>S.g.splice(+b.dataset.g,1))};$('gAdd').onclick=()=>{S.g.push({t:0,o:'i'});list();save()};
+$('tgs').oninput=e=>{S.tg[e.target.dataset.t]=num(e.target.value);save()};
+$('bk').onclick=()=>{$('bt').value='';$('bm').textContent='';$('bd').showModal()};$('bx').onclick=()=>$('bd').close();
+const ok=x=>{const f=v=>typeof v=='number'&&isFinite(v)&&v>=0,t=v=>typeof v=='string',k=v=>['c','i','f'].includes(v);return x&&['rate','inc','liv','yrs','ret'].every(q=>f(x[q]))&&Array.isArray(x.a)&&x.a.every(y=>t(y.n)&&t(y.id)&&k(y.k)&&f(y.v)&&f(y.b)&&f(y.m))&&Array.isArray(x.rec)&&x.rec.every(p=>/^\d{4}-\d\d-\d\d$/.test(p.d)&&Array.isArray(p.a)&&p.a.every(y=>t(y.n)&&k(y.k)&&f(y.V)&&f(y.B)))&&Array.isArray(x.g)&&x.g.every(g=>f(g.t))&&x.tg&&typeof x.tg=='object'};
+$('br').onclick=()=>{let x;try{x=JSON.parse($('bt').value)}catch{}if(!ok(x))return $('bm').textContent='這段文字不是完整的備份，沒有更動任何資料。';$('bt').value='';$('bd').close();mut('已還原',()=>S=fix(x))};
+const ro=new ResizeObserver(()=>{if(tab=='rec'&&S.rec.length)chart([...S.rec,now()])});ro.observe($('ch'));
+// 備份檔
+for(const b of document.querySelectorAll('.bkf'))b.onclick=async()=>{await q;const t=localStorage.getItem(K),f=new File([t],`plan-backup-${iso()}.txt`,{type:'text/plain'});
+ try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}S.bk=iso();save();say('已備份。還原時需要現在這組密碼。')}catch(e){if(e.name!='AbortError')say('備份沒有成功，請再試一次。')}};
+$('rf').onclick=()=>$('fi').click();
+$('fi').onchange=async()=>{const f=$('fi').files[0];$('fi').value='';if(!f)return;let e;try{e=JSON.parse(await f.text())}catch{}
+ if(ok(e))return mut('已還原',()=>S=fix(e));
+ if(e?.app!='plan'||typeof e.ct!='string'||!(e.it>0&&e.it<=5e6))return say('這不是帳戶規劃的備份檔，沒有更動資料。');
+ try{if(e.salt==salt)return use(await unseal(e,key))}catch{}
+ ask('b',e)};
+const use=x=>ok(x)?mut('已還原',()=>S=fix(x)):say('備份內容不完整，沒有更動資料。');
+// 密碼視窗
+let pm,pe;function ask(m,e){pm=m;pe=e;$('pf').reset();$('pE').textContent='';$('pT').textContent=m=='b'?'輸入備份的密碼':'更改密碼';$('pN').textContent=m=='b'?'用你做這份備份時的密碼。':'舊的備份檔仍要用舊密碼開，改完請重新備份。';$('p1l').hidden=$('p2l').hidden=m=='b';$('pd').showModal()}
+$('pX').onclick=()=>$('pd').close();$('cp').onclick=()=>ask('c');
+$('pf').onsubmit=async ev=>{ev.preventDefault();if($('pB').disabled)return;$('pB').disabled=true;$('pE').textContent='';try{
+ if(pm=='b'){let x;try{x=await unseal(pe,await mk($('p0').value,pe.salt,pe.it))}catch{return $('pE').textContent='密碼不對，或檔案壞了。'}$('pd').close();return use(x)}
+ await q;const e=env();try{await unseal(e,await mk($('p0').value,e.salt,e.it))}catch{return $('pE').textContent='目前密碼不對。'}
+ const m=chk($('p1').value,$('p2').value);if(m)return $('pE').textContent=m;
+ const ns=b64(crypto.getRandomValues(new Uint8Array(16))),nk=await mk($('p1').value,ns);if(!key)return;key=nk;salt=ns;await store();$('pd').close();say('密碼已更改，請重新備份一次。')}finally{$('pB').disabled=false}};
+const chk=(a,b)=>a.length<8?'密碼至少 8 個字。':a!=b?'兩次輸入不一樣。':'';
+// 上鎖
+let away=0;const gate=on=>{$('lock').hidden=!on;document.querySelector('main').hidden=document.querySelector('nav').hidden=on};
+function lock(){key=null;salt='';old=null;pe=null;S=fix(base0());cA='';cB='now';document.querySelectorAll('dialog').forEach(d=>d.open&&d.close());$('pf').reset();$('bt').value='';$('toast').hidden=true;list();draw();$('recs').innerHTML=$('cmp').innerHTML=$('ch').innerHTML='';
+ const has=!!localStorage.getItem(K);$('lf').reset();$('lE').textContent='';$('l2l').hidden=has;$('l1').autocomplete=has?'current-password':'new-password';$('lB').textContent=has?'解鎖':'設定密碼並開始';$('lN').textContent=has?'輸入密碼打開。':'第一次使用，請設定密碼，至少 8 個字。忘記就救不回來，請先記在安全的地方。';$('lk2').hidden=!has;$('fgb').hidden=true;$('fgi').value='';
+ $('lW').hidden=has||!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;gate(true)}
+$('lf').onsubmit=async ev=>{ev.preventDefault();if($('lB').disabled)return;$('lB').disabled=true;$('lE').textContent='';const p=$('l1').value;try{const e=env();
+ if(e){let k,x;try{k=await mk(p,e.salt,e.it);x=await unseal(e,k)}catch{return $('lE').textContent='密碼不對，再試一次。'}key=k;salt=e.salt;S=fix(x)}
+ else{const m=chk(p,$('l2').value);if(m)return $('lE').textContent=m;const sl=b64(crypto.getRandomValues(new Uint8Array(16)));key=await mk(p,sl);salt=sl;S=fix(base0());await store();navigator.storage?.persist?.()}
+ $('lf').reset();document.activeElement?.blur();gate(false);list();go(e?'home':'acc')}finally{$('lB').disabled=false}};
+$('lk').onclick=async()=>{await q;lock()};$('fg').onclick=()=>$('fgb').hidden=!$('fgb').hidden;$('fgo').onclick=()=>{if($('fgi').value.trim()!='刪除')return $('fgi').focus();localStorage.removeItem(K);lock()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(key&&Date.now()-away>18e4)lock();else if(key)draw()});
+lock();if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
